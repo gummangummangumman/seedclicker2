@@ -44,7 +44,7 @@
 		/>
 	{:else}
 		<div>
-			<p class="mx-5">
+			<p class="mt-6 text-center hyphens-auto break-words">
 				{plantation.name}
 			</p>
 			<img
