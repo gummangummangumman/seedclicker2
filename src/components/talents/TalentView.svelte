@@ -1,6 +1,12 @@
 <script lang="ts">
 	import type { MouseEventHandler } from 'svelte/elements';
-	import { canBuy, requirementFulfilled, talentOwned, talentVisible } from '../../game_logic/talentLogic';
+	import {
+		canBuy,
+		describeTalentRequirements,
+		requirementFulfilled,
+		talentOwned,
+		talentVisible,
+	} from '../../game_logic/talentLogic';
 	import { store } from '../../store/store.svelte';
 	import type { Talent } from '../../types/talent';
 	import { isDarkMode } from '../../util/background';
@@ -15,7 +21,7 @@
 
 	function getTitle(): string | null {
 		if (!requirementFulfilled(talent)) {
-			return `${talent.name} - ⚠️ requires ${talent.requires}`;
+			return `${talent.name} - ⚠️ requires ${describeTalentRequirements(talent)}`;
 		} else if (!talentOwned(talent) && !canBuy(talent)) {
 			return `${talent.name} - ⚠️ can not afford`;
 		}

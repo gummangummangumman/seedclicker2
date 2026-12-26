@@ -9,7 +9,7 @@ import type { Crop } from './plantation';
 export interface Talent {
 	name: string;
 	description: string;
-	requires?: string; //name of another talent
+	requires?: string | string[]; // names of alternative prerequisite talents
 	clickEffect?: (clickPower: number) => number;
 	spsEffect?: (sps: number) => number;
 	costEffect?: (cost: number, item: Item) => number;
@@ -94,8 +94,22 @@ export const talentTree: TalentTree = {
 				{
 					name: 'Blessed crop water',
 					description: 'Crop grow time is halved',
-					requires: 'Aquatic Blessing',
+					requires: ['Aquatic Blessing', 'Finger Fury'],
 					cropTimeEffect: (seconds, _crop) => seconds / 2,
+				},
+				{
+					name: 'Patient farmer',
+					description: 'Idk lol',
+					requires: ['All rounder', 'Bargaining Barry'],
+				},
+			],
+		},
+		{
+			talents: [
+				{
+					name: 'Idk',
+					description: 'Idk',
+					requires: ['Blessed crop water', 'Patient farmer'],
 				},
 			],
 		},

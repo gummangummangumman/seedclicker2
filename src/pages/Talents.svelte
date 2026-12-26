@@ -3,7 +3,7 @@
 	import TalentInfo from '../components/talents/TalentInfo.svelte';
 	import TalentView from '../components/talents/TalentView.svelte';
 	import { getCurrencyName } from '../game_logic/dailyLogic';
-	import { getTalentCost, talentVisible } from '../game_logic/talentLogic';
+	import { getTalentCost, talentOwned, talentRequirements, talentVisible } from '../game_logic/talentLogic';
 	import { store } from '../store/store.svelte';
 	import { talentTree, type Talent } from '../types/talent';
 	import { format } from '../util/number_formatting';
@@ -23,16 +23,26 @@
 		})),
 	);
 	const connections = $derived.by(() =>
-		nodes.flatMap((child) => {
-			const parent = nodes.find((node) => node.talent.name === child.talent.requires);
-			if (!parent || !talentVisible(parent.talent) || !talentVisible(child.talent)) {
-				return [];
-			}
-			const start = parent.row * rowHeight + iconTop + iconSize;
-			const end = child.row * rowHeight + iconTop;
-			const middle = (start + end) / 2;
-			return [`M ${parent.x} ${start} V ${middle} H ${child.x} V ${end}`];
-		}),
+		nodes.flatMap((child) =>
+			nodes.flatMap((parent) => {
+				if (
+					!talentRequirements(child.talent).includes(parent.talent.name) ||
+					!talentVisible(parent.talent) ||
+					!talentVisible(child.talent)
+				) {
+					return [];
+				}
+				const start = parent.row * rowHeight + iconTop + iconSize;
+				const end = child.row * rowHeight + iconTop;
+				const middle = (start + end) / 2;
+				return [
+					{
+						path: `M ${parent.x} ${start} V ${middle} H ${child.x} V ${end}`,
+						owned: talentOwned(parent.talent),
+					},
+				];
+			}),
+		),
 	);
 	function colSpanForLevel(talents: Talent[]) {
 		switch (talents.length) {
@@ -71,12 +81,13 @@
 						<path d="M 0 0 L 6 3 L 0 6 Z" fill="currentColor" />
 					</marker>
 				</defs>
-				{#each connections as path}
+				{#each connections as connection}
 					<path
-						d={path}
+						d={connection.path}
 						fill="none"
 						stroke="currentColor"
 						stroke-width="2"
+						stroke-dasharray={connection.owned ? undefined : '5 5'}
 						vector-effect="non-scaling-stroke"
 						marker-end="url(#talent-arrow)"
 					/>
