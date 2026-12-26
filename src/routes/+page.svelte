@@ -13,6 +13,7 @@
 	import {
 		loadGameFromLocalStorage,
 		loadSettingsFromLocalStorage,
+		resumeGameAutosave,
 		saveGameToLocalStorage,
 	} from '../game_logic/browserStorage';
 	import { BASE_COST_TALENT, BASE_COST_HARVEST, SEED_LIMIT_UNLOCK_DAILIES } from '../util/constants';
@@ -76,6 +77,8 @@
 	];
 	let currentPage = $state(gameplayPages[0]);
 	let offlineProgressAdded: OfflineProgress | null = $state(null);
+	let failedSave: string | null = $state(null);
+	let autosaveError = $state('');
 
 	setInterval(() => secondPassed(), 1000);
 
@@ -85,7 +88,9 @@
 	}
 
 	onMount(() => {
-		updateGameState(loadGameFromLocalStorage());
+		const loaded = loadGameFromLocalStorage();
+		updateGameState(loaded.gameState);
+		failedSave = loaded.failedSave;
 		updateSettings(loadSettingsFromLocalStorage());
 		setBackground(store.settings.theme);
 		document.addEventListener('keyup', (event) => {
@@ -125,6 +130,20 @@
 			offlineProgressAdded = offlineProgress(store.gameState);
 		};
 	});
+
+	function replaceFailedSave() {
+		if (!window.confirm('Replace the unreadable save with your current game and resume autosaving?')) {
+			return;
+		}
+		try {
+			resumeGameAutosave(store.gameState);
+			failedSave = null;
+			autosaveError = '';
+		} catch (error) {
+			console.error('Could not resume autosaving', error);
+			autosaveError = 'Could not save your game. Autosaving is still paused.';
+		}
+	}
 </script>
 
 <svelte:head>
@@ -132,6 +151,21 @@
 </svelte:head>
 
 <section class="py-8 text-center bg-bg text-text {store.settings.theme}">
+	{#if failedSave !== null}
+		<div role="alert" class="m-4 p-4 border border-red-600">
+			<p>Your browser save could not be loaded. Autosaving is paused to protect it.</p>
+			<p>Original save (select and copy):</p>
+			<br />
+			<pre class="max-h-32 overflow-auto whitespace-pre-wrap break-all text-xs select-all italic">{failedSave ||
+					'(empty save)'}</pre>
+			<br />
+			<p>To restore a backup, use the Save and load page, then resume autosaving.</p>
+			<button class="p-2 border border-secondary" onclick={replaceFailedSave}>Replace save and resume</button>
+			{#if autosaveError}
+				<p>{autosaveError}</p>
+			{/if}
+		</div>
+	{/if}
 	<SeedClicker />
 	<div class="m-2">
 		{#each gameplayPages as page}

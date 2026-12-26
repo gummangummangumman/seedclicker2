@@ -5,31 +5,40 @@ import { getSave, loadSave } from '../util/save';
 
 const LOCALSTORAGE_GAME_NAME = 'save';
 const LOCALSTORAGE_SETTINGS_NAME = 'settings';
+let autosaveBlocked = true;
 
 export function saveGameToLocalStorage(gameState: GameState) {
-	if (typeof window === 'undefined') {
+	if (typeof window === 'undefined' || autosaveBlocked) {
 		return;
 	}
 	const save = getSave(gameState);
 	localStorage.setItem(LOCALSTORAGE_GAME_NAME, save);
 }
 
-export function loadGameFromLocalStorage(): GameState {
+export function resumeGameAutosave(gameState: GameState) {
+	localStorage.setItem(LOCALSTORAGE_GAME_NAME, getSave(gameState));
+	autosaveBlocked = false;
+}
+
+export function loadGameFromLocalStorage(): { gameState: GameState; failedSave: string | null } {
 	if (typeof window === 'undefined') {
-		return initialGameState;
+		return { gameState: initialGameState, failedSave: null };
 	}
+	autosaveBlocked = true;
 	const save = localStorage.getItem(LOCALSTORAGE_GAME_NAME);
 	if (save == null) {
 		console.log('No save found in browser - starting new game');
-		return initialGameState;
+		autosaveBlocked = false;
+		return { gameState: initialGameState, failedSave: null };
 	}
 	try {
 		const gameState = loadSave(save);
-		return gameState;
-	} catch (e: any) {
+		autosaveBlocked = false;
+		return { gameState, failedSave: null };
+	} catch (e) {
 		console.error('Could not load save from browser');
 		console.error(e);
-		return initialGameState;
+		return { gameState: initialGameState, failedSave: save };
 	}
 }
 

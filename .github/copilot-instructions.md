@@ -1,6 +1,6 @@
 Write as little code as possible.
 
-For changes, make the diff as small as possible, unless you can remove unused code. 
+For changes, make the diff as small as possible, unless you can remove unused code.
 
 Install as few dependencies as necessary.
 
