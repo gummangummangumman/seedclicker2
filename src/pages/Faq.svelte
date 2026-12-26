@@ -13,8 +13,8 @@
 			target="_blank"
 			href="https://gumman.one/seedclicker/"
 		>
-			Seedclicker</a
-		>, which is a simple clicker game from ~2016. {GAME_NAME} was released almost a decade later, and is a full rewrite
+			Seedclicker
+		</a>, which is a simple clicker game from ~2016. {GAME_NAME} was released almost a decade later, and is a full rewrite
 		with new features. Both games are developed by GuMMaN.
 	</p>
 	<h2>What is new compared to Seedclicker?</h2>
@@ -52,9 +52,9 @@
 	</p>
 	<h2>I didn't seem to get enough {getCurrencyName().toLowerCase()} after being in another tab?</h2>
 	<p>
-		The rewarding of {getCurrencyName().toLowerCase()} every second is unfortunately the least reliable when running
-		the game in an inactive tab. If you want to be guaranteed progress, I suggest you either keep it as your active tab
-		or close the website fully.
+		The rewarding of {getCurrencyName().toLowerCase()} every second is unfortunately the least reliable when running the
+		game in an inactive tab. If you want to be guaranteed progress, I suggest you either keep it as your active tab or
+		close the website fully.
 	</p>
 	{#if store.gameState.harvested.talents.length > 0 || store.gameState.current.talents.length > 0}
 		<h2>How do talents multiplications work?</h2>

@@ -27,7 +27,7 @@
 		'rounded-3xl',
 		'rounded-full',
 	];
-	const rounded = custom ? roundedOptions.find((r) => className.includes(r)) : standardRounded;
+	const rounded = $derived(custom ? roundedOptions.find((r) => className.includes(r)) : standardRounded);
 </script>
 
 <button {onclick} class="relative shadow-sm {custom ? '' : standardStyle} {className}" {disabled} {...rest}>

@@ -46,9 +46,9 @@
 	{#if store.gameState.harvested.seeds > 0}
 		<h2 class="text-sm">
 			Harvest multiplier:
-			<span title={harvest_multiplier(store.gameState.harvested.seeds).toString()}
-				>{format(harvest_multiplier(store.gameState.harvested.seeds), store.settings.formatting)}</span
-			>
+			<span title={harvest_multiplier(store.gameState.harvested.seeds).toString()}>
+				{format(harvest_multiplier(store.gameState.harvested.seeds), store.settings.formatting)}
+			</span>
 		</h2>
 	{/if}
 </button>

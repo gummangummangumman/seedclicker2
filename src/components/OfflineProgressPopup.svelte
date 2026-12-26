@@ -4,8 +4,8 @@
 	import type { OfflineProgress } from '../types/offlineProgress';
 	import { format, formatSeconds } from '../util/number_formatting';
 	import Button from './Button.svelte';
-	export let offlineProgress: OfflineProgress;
-	export let onClose: any;
+
+	let { offlineProgress, onClose }: { offlineProgress: OfflineProgress; onClose: () => void } = $props();
 </script>
 
 <div class="fixed w-screen h-screen bg-black bg-opacity-50 flex items-center justify-center top-0 z-50">

@@ -4,9 +4,9 @@ Sequel to [seedclicker](https://github.com/gummangummangumman/seedclicker).
 
 ## Development
 
--   `npm install`
+- `npm install`
 
--   `npm start`
+- `npm start`
 
 ## Building and deploying
 

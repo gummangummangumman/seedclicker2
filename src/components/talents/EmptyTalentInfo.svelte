@@ -21,7 +21,9 @@
 			disabled={seedSymbol == '🌻'}
 			custom={true}
 			style="font-size: {sunflowerSize}px"
-			onclick={clickSunflower}>{seedSymbol}</Button
+			onclick={clickSunflower}
 		>
+			{seedSymbol}
+		</Button>
 	</p>
 </div>

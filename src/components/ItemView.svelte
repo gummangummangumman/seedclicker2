@@ -62,12 +62,9 @@
 						<br />
 						<span class="text-sm">
 							⏱️
-							<strong
-								>{format(
-									store.gameState.current.items[index][1] * item.sps,
-									store.settings.formatting,
-								)}</strong
-							>
+							<strong>
+								{format(store.gameState.current.items[index][1] * item.sps, store.settings.formatting)}
+							</strong>
 							<span title={getLongSpsName()}>{getSpsName()}</span>
 						</span>
 					{/if}
@@ -75,12 +72,12 @@
 						<br />
 						<span class="text-sm">
 							💪
-							<strong
-								>{format(
+							<strong>
+								{format(
 									store.gameState.current.items[index][1] * item.clickpower,
 									store.settings.formatting,
-								)}</strong
-							>
+								)}
+							</strong>
 							cp
 						</span>
 					{/if}

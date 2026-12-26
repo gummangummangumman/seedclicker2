@@ -4,7 +4,7 @@
 	import { formatSeconds } from '../util/number_formatting';
 	import { timestampSeconds } from '../util/save';
 	import Button from './Button.svelte';
-	import { onDestroy } from 'svelte';
+	import { onDestroy, untrack } from 'svelte';
 	import { isDarkMode } from '../util/background';
 	import { store } from '../store/store.svelte';
 
@@ -14,7 +14,7 @@
 		onCollect?: MouseEventHandler<HTMLButtonElement>;
 	}
 	let { plantation, onCancel, onCollect }: Props = $props();
-	let secondsLeft = $state(timeLeft(plantation?.finishTime ?? 0));
+	let secondsLeft = $state(untrack(() => timeLeft(plantation?.finishTime ?? 0)));
 	const interval = setInterval(() => {
 		secondsLeft = timeLeft(plantation?.finishTime ?? 0);
 	}, 1000);

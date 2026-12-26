@@ -110,8 +110,7 @@
 			placeholder="Save file"
 			bind:this={loadText}
 			onchange={handleTextChange}
-			class="resize my-4 p-1 text-black"
-		></textarea>
+			class="resize my-4 p-1 text-black"></textarea>
 		<br />
 		<p class="text-red-800 font-bold">
 			{errorMessage}

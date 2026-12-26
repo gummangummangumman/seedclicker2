@@ -41,12 +41,9 @@
 		</p>
 		<p>
 			Clicks:
-			<strong
-				>{format(
-					store.gameState.harvested.clicks + store.gameState.current.clicks,
-					store.settings.formatting,
-				)}</strong
-			>
+			<strong>
+				{format(store.gameState.harvested.clicks + store.gameState.current.clicks, store.settings.formatting)}
+			</strong>
 		</p>
 		{#if store.gameState.current.cropsCollected > 0 || store.gameState.harvested.cropsCollected > 0}
 			<p>
