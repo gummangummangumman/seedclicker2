@@ -80,8 +80,6 @@
 	let failedSave: string | null = $state(null);
 	let autosaveError = $state('');
 
-	setInterval(() => secondPassed(), 1000);
-
 	function secondPassed() {
 		oneSecondPassing();
 		saveGameToLocalStorage(store.gameState);
@@ -93,7 +91,7 @@
 		failedSave = loaded.failedSave;
 		updateSettings(loadSettingsFromLocalStorage());
 		setBackground(store.settings.theme);
-		document.addEventListener('keyup', (event) => {
+		function handleKeyup(event: KeyboardEvent) {
 			switch (event.key) {
 				case 'Enter':
 				case ' ':
@@ -122,12 +120,21 @@
 					console.log($state.snapshot(store.settings));
 					break;
 			}
-		});
+		}
+		document.addEventListener('keyup', handleKeyup);
 
 		offlineProgressAdded = offlineProgress(store.gameState);
 
-		window.onfocus = () => {
+		function handleFocus() {
 			offlineProgressAdded = offlineProgress(store.gameState);
+		}
+		window.addEventListener('focus', handleFocus);
+		const interval = setInterval(secondPassed, 1000);
+
+		return () => {
+			clearInterval(interval);
+			document.removeEventListener('keyup', handleKeyup);
+			window.removeEventListener('focus', handleFocus);
 		};
 	});
 
