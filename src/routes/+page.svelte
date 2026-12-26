@@ -92,6 +92,13 @@
 		updateSettings(loadSettingsFromLocalStorage());
 		setBackground(store.settings.theme);
 		function handleKeyup(event: KeyboardEvent) {
+			const target = event.target;
+			if (
+				target instanceof HTMLElement &&
+				(target.isContentEditable || target.matches('input, textarea, select'))
+			) {
+				return;
+			}
 			switch (event.key) {
 				case 'Enter':
 				case ' ':
