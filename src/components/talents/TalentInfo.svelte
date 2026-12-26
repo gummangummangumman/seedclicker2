@@ -10,9 +10,12 @@
 	let { talent }: Props = $props();
 </script>
 
-<div class="h-36 p-4">
+<div class="min-h-[9rem] p-4">
 	<h1>{talent.name}</h1>
 	<p class="font-bo">{talent.description}</p>
+	{#if talent.requires && requirementFulfilled(talent)}
+		<p class="text-xs">Requires {talent.requires}</p>
+	{/if}
 	{#if canBuy(talent)}
 		<Button onclick={() => buyTalent(talent)} class="px-4 mt-3">Buy</Button>
 	{:else if talentOwned(talent)}

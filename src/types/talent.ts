@@ -95,7 +95,7 @@ export const talentTree: TalentTree = {
 					name: 'Blessed crop water',
 					description: 'Crop grow time is halved',
 					requires: 'Aquatic Blessing',
-					cropTimeEffect: (seconds, crop) => seconds / 2,
+					cropTimeEffect: (seconds, _crop) => seconds / 2,
 				},
 			],
 		},

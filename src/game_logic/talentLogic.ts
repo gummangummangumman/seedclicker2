@@ -10,8 +10,12 @@ export function talentOwned(talent: Talent): Boolean {
 	return store.gameState.current.talents.includes(talent.name);
 }
 
-export function requirementFulfilled(talent: Talent): Boolean {
+export function requirementFulfilled(talent: Talent): boolean {
 	return !talent.requires || store.gameState.current.talents.includes(talent.requires);
+}
+
+export function talentVisible(talent: Talent): boolean {
+	return requirementFulfilled(talent) || store.gameState.harvested.talents.includes(talent.name);
 }
 
 export function canBuy(talent: Talent): boolean {
