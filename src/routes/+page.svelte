@@ -20,6 +20,7 @@
 	import Settings from '../pages/Settings.svelte';
 	import Faq from '../pages/Faq.svelte';
 	import { setBackground } from '../util/background';
+	import { timestampSeconds } from '../util/save';
 	import OfflineProgressPopup from '../components/OfflineProgressPopup.svelte';
 	import type { OfflineProgress } from '../types/offlineProgress';
 	import Plantation from '../pages/Plantation.svelte';
@@ -107,6 +108,9 @@
 				//midlertidig juks :^)
 				case 'ø':
 					addSeeds(store.gameState, 15_000, false);
+					for (const crop of store.gameState.current.plantedCrops) {
+						crop.finishTime = Math.min(crop.finishTime, timestampSeconds());
+					}
 					break;
 				case 'æ':
 					addSeeds(store.gameState, store.gameState.current.seeds * 10, false);
